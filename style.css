@@ -25,12 +25,19 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px}
 nav a{text-decoration:none;border-bottom:4px solid transparent;display:flex;align-items:center;min-height:44px;font-weight:600}
 .intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;padding-block:26px 22px}
 .intro p{max-width:42ch;font-size:19px;margin:0}
-.street{display:grid;grid-template-columns:repeat(5,1fr);max-width:1400px;margin:auto;align-items:end}
-.street a{display:block}
-.street a .open{transform-box:fill-box;transform-origin:top;transition:transform .25s}
-.street a:hover .open,.street a:focus-visible .open{transform:scaleY(.35)}
-.street a:focus-visible{z-index:1;position:relative}
-.kerb{height:26px;background:var(--pave);border-bottom:8px solid var(--road)}
+/* street */
+.street{display:grid;grid-template-columns:repeat(5,1fr);max-width:1700px;margin:auto}
+.street a{display:block;position:relative;overflow:hidden}
+.street a:focus-visible{z-index:1;outline-offset:-6px}
+.boo,.goat,.bounce,.drift,.pow,.torch,.flame,.leafL,.leafR,.seal{transform-box:fill-box;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.boo{transform:translateY(24%)}.s-ns:is(:hover,:focus-visible) .boo{transform:none}
+.s-wd:is(:hover,:focus-visible) .bounce{transform:translateY(-170%) rotate(80deg)}.goat{transform-origin:bottom}.s-wd:is(:hover,:focus-visible) .goat{transform:scale(1.12)}
+.s-ci:is(:hover,:focus-visible) .drift{transform:translate(6px,-22px) rotate(8deg)}.torch{transform-origin:50% 60%}.s-ci:is(:hover,:focus-visible) .torch{transform:scale(1.12)}
+.leafL{transform-origin:left}.leafR{transform-origin:right}.s-dv:is(:hover,:focus-visible) :is(.leafL,.leafR){transform:scaleX(.3)}.s-dv:is(:hover,:focus-visible) .seal{opacity:0;transform:scale(.6)}
+.pow{transform-origin:center}.s-cm:is(:hover,:focus-visible) .pow{transform:scale(1.18) rotate(-6deg)}
+.kerb{height:14px;background:var(--road)}
+@media(max-width:820px){.street{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.street::-webkit-scrollbar{display:none}.street a{flex:0 0 max(68%,250px);max-width:330px;scroll-snap-align:center}}
+/* end street */
 .game{padding-block:clamp(48px,7vw,88px)}
 .game .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 56px;margin-top:30px}
 .kind{font-size:19px;font-weight:600;margin:8px 0 0}
@@ -63,7 +70,7 @@ nav a{text-decoration:none;border-bottom:4px solid transparent;display:flex;alig
 footer{background:var(--road);color:#f3efe0;padding-block:36px}
 footer p{margin:6px 0 0}
 @media(max-width:820px){.game .cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.shots{grid-template-columns:1fr}.street{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr);gap:14px 6px}}
+@media(max-width:600px){.shots{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr);gap:14px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .badge{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}.badge img{width:clamp(76px,11vw,140px);height:auto;flex:none}
 .who.n4{grid-template-columns:repeat(4,1fr)}.who.n10{grid-template-columns:repeat(5,1fr)}
@@ -89,4 +96,3 @@ section h2{font-size:clamp(30px,3.8vw,44px);font-family:var(--sign);margin-botto
 @media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;gap:0 18px;width:100%}nav a{flex:none}.law{grid-template-columns:1fr}}
 .collateral-mart{background:#ffd21f;color:#1d1533;--hot:#b3201c;--deep:#1d1533}.collateral-mart .tint{color:#fff6d8}
 .collateral-mart h1,.collateral-mart section h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.12}.collateral-mart section h2{font-size:clamp(25px,3.2vw,38px)}.collateral-mart .tint h2{color:#ffd21f}
-@media(max-width:600px){.street a:last-child:nth-child(odd){grid-column:1/-1;width:50%;justify-self:center}}
