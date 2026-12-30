@@ -26,7 +26,7 @@ nav a{text-decoration:none;border-bottom:4px solid transparent;display:flex;alig
 .intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;padding-block:26px 22px}
 .intro p{max-width:42ch;font-size:19px;margin:0}
 /* street */
-.street{display:grid;grid-template-columns:repeat(5,1fr);max-width:1700px;margin:auto}
+.street{display:grid;grid-template-columns:repeat(6,1fr);max-width:1900px;margin:auto}
 .street a{display:block;position:relative;overflow:hidden}
 .street a:focus-visible{z-index:1;outline-offset:-6px}
 .boo,.goat,.bounce,.drift,.pow,.torch,.flame,.leafL,.leafR,.seal{transform-box:fill-box;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
@@ -36,7 +36,9 @@ nav a{text-decoration:none;border-bottom:4px solid transparent;display:flex;alig
 .leafL{transform-origin:left}.leafR{transform-origin:right}.s-dv:is(:hover,:focus-visible) :is(.leafL,.leafR){transform:scaleX(.3)}.s-dv:is(:hover,:focus-visible) .seal{opacity:0;transform:scale(.6)}
 .pow{transform-origin:center}.s-cm:is(:hover,:focus-visible) .pow{transform:scale(1.18) rotate(-6deg)}
 .kerb{height:14px;background:var(--road)}
-@media(max-width:820px){.street{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.street::-webkit-scrollbar{display:none}.street a{flex:0 0 max(68%,250px);max-width:330px;scroll-snap-align:center}}
+@media(max-width:1000px){.street{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.street::-webkit-scrollbar{display:none}.street a{flex:0 0 max(68%,250px);max-width:330px;scroll-snap-align:center}}
+.lick,.peek,.duck,.pupil{transform-box:fill-box;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}.lick{transform:scaleY(.86);transform-origin:top}.s-fh:is(:hover,:focus-visible) .lick{transform:none}
+.peek{transform-origin:center}.s-fh:is(:hover,:focus-visible) .peek{transform:scale(1.1)}.s-fh:is(:hover,:focus-visible) .duck{transform:translate(-6px,-16px) rotate(-14deg)}
 /* end street */
 .game{padding-block:clamp(48px,7vw,88px)}
 .game .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 56px;margin-top:30px}
@@ -96,3 +98,5 @@ section h2{font-size:clamp(30px,3.8vw,44px);font-family:var(--sign);margin-botto
 @media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;gap:0 18px;width:100%}nav a{flex:none}.law{grid-template-columns:1fr}}
 .collateral-mart{background:#ffd21f;color:#1d1533;--hot:#b3201c;--deep:#1d1533}.collateral-mart .tint{color:#fff6d8}
 .collateral-mart h1,.collateral-mart section h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.12}.collateral-mart section h2{font-size:clamp(25px,3.2vw,38px)}.collateral-mart .tint h2{color:#ffd21f}
+.the-floor-is-hungry{background:#7d1a2b;color:#fff1dc;--hot:#ffd34d;--deep:#231c4d}
+.the-floor-is-hungry h1,.the-floor-is-hungry section h2{font-family:"Gochi Hand",cursive;font-weight:400;color:#ffd34d}.the-floor-is-hungry h1{font-size:clamp(48px,7vw,84px);max-width:none}.the-floor-is-hungry section h2{font-size:clamp(33px,4vw,48px)}
